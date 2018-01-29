@@ -1,0 +1,18 @@
+# list of special character count 
+``` python
+file_path = 'Washer_symp_sample.txt' 
+
+letter_dict ={}
+with open(file_path,'r') as f:
+    letters = [letter for line in f for letter in line.upper() if re.match('[^0-9A-Z]',letter)]
+    for letter in letters:
+        if letter in letter_dict.keys():
+            letter_dict[letter] +=1
+        else:
+            letter_dict[letter] =1
+    print(letter_dict)
+```
+Result:
+```
+{'\x80': 130, '\x82': 138, '\t': 1, '\n': 67796, '\r': 90, '!': 1, ' ': 294961, '#': 2816, '\xa2': 7, '%': 47, '$': 7550, "'": 1137, '&': 447, ')': 273, '(': 306, '+': 369, '*': 162, '-': 5801, ',': 5247, '/': 22705, '.': 11131, '\\': 2822, '\xbb': 1, ':': 626, '=': 9, '<': 1, '\xbf': 1, '>': 28, '@': 19, '\xc3': 138, '\xc2': 7, '"': 174, ';': 774, '_': 3, '\xe2': 130, '\xa6': 130, '\xef': 1, '?': 109, '|': 8, '~': 2}
+```
