@@ -17,3 +17,19 @@ Result:
 ```
 {'\x80': 130, '\x82': 138, '\t': 1, '\n': 67796, '\r': 90, '!': 1, ' ': 294961, '#': 2816, '\xa2': 7, '%': 47, '$': 7550, "'": 1137, '&': 447, ')': 273, '(': 306, '+': 369, '*': 162, '-': 5801, ',': 5247, '/': 22705, '.': 11131, '\\': 2822, '\xbb': 1, ':': 626, '=': 9, '<': 1, '\xbf': 1, '>': 28, '@': 19, '\xc3': 138, '\xc2': 7, '"': 174, ';': 774, '_': 3, '\xe2': 130, '\xa6': 130, '\xef': 1, '?': 109, '|': 8, '~': 2}
 ```
+
+# find line with the special character
+``` python
+file_path = 'Washer_symp_sample.txt' 
+
+with open(file_path,'r') as f:
+    line_counter = 0
+    for line in f:
+        line_counter +=1
+        if re.search('\xbf',line):
+            print('line#' + str(line_counter)+' => '+line)
+```
+Result
+```
+line#1 => ﻿SVC_REQ
+```
