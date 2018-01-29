@@ -1,5 +1,6 @@
 # list of special character count 
 ``` python
+import re
 file_path = 'Washer_symp_sample.txt' 
 
 letter_dict ={}
