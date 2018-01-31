@@ -17,9 +17,10 @@ def clean_symp(line):
     Cleaned_line = Cleaned_line.replace('\\',' ')
     Cleaned_line = re.sub(r'(Â…|Â¢|Â)',' ',Cleaned_line) # remove 3 non-ascii characters
     
-    Cleaned_line = re.sub(r'(NDCS|CWNT|CNWT)','',Cleaned_line)
-    
-    Cleaned_line = Cleaned_line.replace('(CNWT)','')
+    Cleaned_line = re.sub(r'NDCS','',Cleaned_line)
+    Cleaned_line = re.sub(r'CWNT','',Cleaned_line)
+    Cleaned_line = re.sub(r'CNWT','',Cleaned_line)
+
     Cleaned_line = re.sub('\s+',' ',Cleaned_line)   # convert all multi whitespaces to single whitespace
     Cleaned_line = re.sub(r'(DED|APV) \$(\d+)[.](\d+)',' ',Cleaned_line)
     Cleaned_line = re.sub('\s+',' ',Cleaned_line)
