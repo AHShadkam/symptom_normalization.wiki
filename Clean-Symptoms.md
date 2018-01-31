@@ -37,3 +37,31 @@ def clean_symp(line):
     Cleaned_line = Cleaned_line.strip()
     return Cleaned_line
 ```
+
+## Bad Characters
+in order to find bad characters to remove in clean_symp function, use:
+```
+""" the str() function can't process the bad characters""""
+for symp in symptoms:
+    try:
+        str(symp)
+    except:
+        print(symp)
+```
+
+## Error
+if you see error ``` AttributeError: 'float' object has no attribute 'strip' ```  
+while using the clean_symp function, then it is possible that the argument you passed to function is not string.
+use the following code to convert it.
+``` python
+f =[]
+for i in symptoms:
+    try:
+        f.append(str(i))
+    except:
+        mm= i.encode('utf-8')
+        mm= re.sub('Â…',' ',mm)
+        mm= re.sub(r'Â¢',' ',mm)
+        mm= re.sub(r'Â',' ',mm)
+        f.append(str(mm))
+```
