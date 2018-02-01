@@ -13,6 +13,16 @@
 11. remove any non-alphabet character from head and tail of string.
 12. strip before returning the value
 
+## Travis recommendations
+* Don’t clean up “ – “ dashes or “ & “Ampersand
+* Do clean up other special characters such as ;:’”/\+=<>,.()*
+* When removing special characters if there is not a space before or after add a space unless it is the first or last character
+* substitute "RECAL" or "RE CALL" with "RECALL"
+* MA CHECK, MPA CHECK
+* "RE MORK" to "REWORK"
+* remove all number that are 3+ digits up to 9 or 10 digits.
+
+
 
 
 # Python Code
