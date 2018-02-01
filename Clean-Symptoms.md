@@ -14,6 +14,7 @@
 12. strip before returning the value
 
 ## Travis recommendations
+* Remove the apostrophe. replace it with ''
 * Don’t clean up “ – “ dashes or “ & “Ampersand
 * Do clean up other special characters such as ;:’”/\+=<>,.()*
 * When removing special characters if there is not a space before or after add a space unless it is the first or last character
