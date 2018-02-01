@@ -10,6 +10,8 @@
 8. replace patterns like "DED $200.00" or "APV $80.00" with single whitespace. then remove multi whitespaces
 9. replace words like " APV " or " DED " with whitespace, then replace the multi spaces. (sometimes the DED or APV happen without any number after it.)
 10. replace patterns like "SO: 45674895" "SO#45674895" "SO 45674895" "SO# 45674895" with single whitespace. then remove multi whitespaces
+11. remove any non-alphabet character from head and tail of string.
+12. strip before returning the value
 
 
 
