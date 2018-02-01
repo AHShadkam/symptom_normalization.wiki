@@ -1,8 +1,17 @@
 # List of fixes:
-1. a
-2. b
-3. c
-4. d
+(be careful some modules like .strip() does not work on float type. it is especially important for excel inputs)
+1. strip the text. it needs to be repeated every time before removing sth from the beginning of a string.
+2. Make string upper case.
+3. Remove 'NDCS','DCS','CWNT' from the beginning of the string.
+4. Replace forward and backward dashes with a whitespace.
+5. Remove bad characters like Â…, Â¢, Â (another idea is to remove these in another function before passing here. if you have some float dtypes in the list you nay want to use sympstr(symp) to convert it to string. but bad characters like Â will return error when using str() )
+6. Remove NDCS,CWNT,CNWT from anywhere in string.
+7. convert all multi white spaces to single whitespace.
+8. replace patterns like "DED $200.00" or "APV $80.00" with single whitespace. then remove multi whitespaces
+9. replace words like " APV " or " DED " with whitespace, then replace the multi spaces. (sometimes the DED or APV happen without any number after it.)
+10. replace patterns like "SO: 45674895" "SO#45674895" "SO 45674895" "SO# 45674895" with single whitespace. then remove multi whitespaces
+
+
 
 # Python Code
 
