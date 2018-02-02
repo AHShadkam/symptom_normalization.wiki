@@ -31,6 +31,16 @@
 ``` python
 import re
 
+def to_str(mystr):
+""" convert the input to string, works on float and bad characters, useful specially for Excel file inputs """
+    try:
+        mystr_converted = str(mystr)
+    except:
+        mystr = mystr.encode('utf-8')
+        mystr_converted = str(mystr)
+    return mystr_converted
+
+
 def clean_symp(line):
     Cleaned_line = line.strip()
     Cleaned_line = Cleaned_line.upper()
