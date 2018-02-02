@@ -31,7 +31,7 @@
 ``` python
 import re
 
-def to_str(mystr):
+def to_str_udf(mystr):
 """ convert the input to string, works on float and bad characters, useful specially for Excel file inputs """
     try:
         mystr_converted = str(mystr)
@@ -76,6 +76,15 @@ def clean_symp(line):
     Cleaned_line = Cleaned_line.strip()
 
     return Cleaned_line
+```
+### sample use
+``` python
+output_file = open('output_symptom.txt','w')
+for symp in symptoms:
+    symp1 = to_str_udf(symp)
+    symp2 = clean_symp(symp1)
+    output_file.write(str(symp2)+'\n') 
+output_file.close()
 ```
 
 ## Bad Characters
