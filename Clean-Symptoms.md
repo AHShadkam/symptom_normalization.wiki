@@ -62,11 +62,19 @@ def clean_symp(line):
     # last modifications
     Cleaned_line = re.sub(r'\b(APV|DED)\b',' ',Cleaned_line)  # remove "APV" or "DED", not from a word
     Cleaned_line = re.sub('\s+',' ',Cleaned_line)
-    regex1 = re.compile('^[\W]+')   # '\W' is the same as [^A-Za-z0-9_]
+    regex1 = re.compile('^[^A-Z0-9]+')   # remove initial non-alphanumeric
     Cleaned_line = regex1.sub('',Cleaned_line) 
-    regex2 = re.compile('[\W]+$')
+    regex2 = re.compile('[^A-Z0-9]+$')   # remove trailing non-alphanumeric
     Cleaned_line = regex2.sub('',Cleaned_line)
     Cleaned_line = Cleaned_line.strip()
+
+    # Travis suggestions
+    Cleaned_line = re.sub('[\']','',Cleaned_line) # remove apostrophe
+    Cleaned_line = re.sub('[^\w\-&]',' ',Cleaned_line) # remove special chars except '-' '&'
+    Cleaned_line = re.sub('(\d{3,30})',' ',Cleaned_line) # remove numbers with 3+ digits
+    Cleaned_line = re.sub('\s+',' ',Cleaned_line)
+    Cleaned_line = Cleaned_line.strip()
+
     return Cleaned_line
 ```
 
