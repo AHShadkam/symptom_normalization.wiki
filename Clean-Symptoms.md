@@ -32,12 +32,14 @@
 import re
 
 def to_str_udf(mystr):
-""" convert the input to string, works on float and bad characters, useful specially for Excel file inputs """
+    """ convert the input to string, works on float and bad characters, useful specially for Excel file inputs """
     try:
         mystr_converted = str(mystr)
     except:
-        mystr = mystr.encode('utf-8')
+        # mystr = mystr.encode('utf-8')
+        mystr = ''.join([x for x in mystr if ord(x) < 128])
         mystr_converted = str(mystr)
+
     return mystr_converted
 
 
@@ -47,7 +49,7 @@ def clean_symp(line):
     Cleaned_line = re.sub('^(DCS|NDCS|CWNT)','',Cleaned_line)
     Cleaned_line = Cleaned_line.replace('/',' ')
     Cleaned_line = Cleaned_line.replace('\\',' ')
-    Cleaned_line = re.sub(r'(Â…|Â¢|Â)',' ',Cleaned_line) # remove 3 non-ascii characters
+    # Cleaned_line = re.sub(r'(Â…|Â¢|Â)',' ',Cleaned_line) # remove 3 non-ascii characters
     
     Cleaned_line = re.sub(r'NDCS','',Cleaned_line)
     Cleaned_line = re.sub(r'CWNT','',Cleaned_line)
