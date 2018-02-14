@@ -7,8 +7,7 @@ SO_Wprtnm_file = "C:\\Users\\ashadka\\Desktop\\Part predict\\IBM2018\\Washer_Ser
 
 partname_df = pd.read_csv(PartName_file)
 
-def attach_partname(part_inst):
-    if len(part_inst) == 0:
+def if len(part_inst) == 0:
         return None
     else:
         partname_list = []
@@ -17,7 +16,11 @@ def attach_partname(part_inst):
             if part in partname_df['prt_no_mix'].values:
                 a=partname_df[partname_df['prt_no_mix']==part]['mst_prt_ds'].values[0]
                 partname_list.append(a)
-            else:
+            elif part[:-1] in partname_df['prt_no_mix'].values:
+                part_rebuilt = part[:-1]
+                a=partname_df[partname_df['prt_no_mix']==part_rebuilt]['mst_prt_ds'].values[0]
+                partname_list.append(a)
+            else:    
                 partname_list.append(part)
         return '||'.join(partname_list)
         
