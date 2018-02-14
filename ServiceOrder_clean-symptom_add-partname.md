@@ -7,8 +7,9 @@ SO_Wprtnm_file = "C:\\Users\\ashadka\\Desktop\\Part predict\\IBM2018\\Washer_Ser
 
 partname_df = pd.read_csv(PartName_file)
 
-def if len(part_inst) == 0:
-        return None
+def attach_partname(part_inst):
+    if (len(part_inst) == 0) or (part_inst in ['026-026-PGSAMPLE','026-026-TIDEPOD','026-026-UNSTOPABLES']):
+        return 'None'ne
     else:
         partname_list = []
         part_list = part_inst.split(',')
